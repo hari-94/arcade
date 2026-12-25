@@ -1,0 +1,65 @@
+/* Hallmark · v2.0.0 · theme: custom · idea: "a character-select screen for games: each one is a slanted slice of its own world" · vibe: "loud, sunset, cut-out letters, one tap" · paper dark ink #241a38 · accent gold · display Erica One, text National Park · hero: the rack itself · posture dark/display-heavy/warm · job: play */
+/* critique · P4 H5 E4 S5 R4 V4 */
+/* Hallmark · waive 28b · the Rash Hour picture sits right under its preview and the preview fades in only once it is playing · a poster would load the same race picture twice on phones */
+/* Hallmark · waive 38iii · each game's name keeps the two colours of its own logo inside the game, cream over gold for Rash Hour · the name on the menu has to match the logo the player sees next */
+@font-face { font-family: "Erica One"; src: url(fonts/EricaOne-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "National Park"; src: url(fonts/NationalPark-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --color-ink: #241a38; --color-cream: #fff4dc; --color-gold: #ffc83c; --color-teal: #2b8f8a; --color-shade: #241a38cc;
+  --font-display: "Erica One", Impact, sans-serif; --font-text: "National Park", "Trebuchet MS", sans-serif;
+  --cut: 11svh; --gap: 10px;
+  --pad-l: max(28px, env(safe-area-inset-left)); --pad-r: max(28px, env(safe-area-inset-right)); --pad-b: max(26px, env(safe-area-inset-bottom)); --pad-t: max(22px, env(safe-area-inset-top));
+  --cutout: .05em 0 var(--color-ink), -.05em 0 var(--color-ink), 0 .05em var(--color-ink), 0 -.05em var(--color-ink), .036em .036em var(--color-ink), -.036em .036em var(--color-ink), .036em -.036em var(--color-ink), -.036em -.036em var(--color-ink), .05em .08em var(--color-ink), -.05em .08em var(--color-ink), 0 .1em var(--color-ink);
+  --cutout-s: .09em 0 var(--color-ink), -.09em 0 var(--color-ink), 0 .09em var(--color-ink), 0 -.09em var(--color-ink), .065em .065em var(--color-ink), -.065em .065em var(--color-ink), .065em -.065em var(--color-ink), -.065em -.065em var(--color-ink), 0 .13em var(--color-ink);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { overflow-x: clip; background: var(--color-ink); }
+body { min-height: 100svh; color: var(--color-cream); font: 700 18px/1.3 var(--font-text); -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+h1 { position: absolute; z-index: 3; left: var(--pad-l); top: var(--pad-t); text-wrap: balance; font: 400 clamp(26px, 4.4svh + .8vw, 52px)/1 var(--font-display); text-shadow: var(--cutout-s); pointer-events: none; }
+
+/* the rack: slices side by side, cut on a slant */
+.rack { display: flex; height: 100svh; min-height: 330px; overflow-x: auto; overflow-y: clip; scroll-snap-type: x proximity; list-style: none; padding: 0; scrollbar-width: none; }
+.rack > li { position: relative; flex: 3 0 0; min-width: min(46vw, 760px); container-type: size; margin-left: calc(var(--gap) - var(--cut)); scroll-snap-align: center; clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+.rack > li:first-child { margin-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+.rack > li:last-child { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
+.rack > li.next { flex: 1.05 0 0; min-width: 250px; background: var(--color-teal); }
+.game { position: absolute; inset: 0; display: block; color: inherit; text-decoration: none; background: var(--ground); touch-action: manipulation; --focus: var(--fw); }
+.game img, .game video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+.pic { position: absolute; inset: 0; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.game video { opacity: 0; transition: opacity .5s; } .game video.on { opacity: 1; }
+.game::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, var(--color-shade)); }
+.words { position: absolute; z-index: 2; left: calc(var(--cut) * .55 + 14px); right: calc(var(--cut) + 18px); bottom: var(--pad-b); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 28px; }
+li:first-child .words { left: var(--pad-l); }
+.words > div { flex: 1 1 300px; min-width: 0; }
+h2 { font-family: var(--font-game, var(--font-display)); font-weight: 400; font-size: clamp(56px, min(25cqh, 17cqw), 230px); line-height: 1; text-wrap: balance; text-transform: uppercase; text-shadow: var(--cutout); overflow-wrap: break-word; min-width: 0; }
+h2 span { display: block; color: var(--c1); } h2 span + span { color: var(--c2); }
+.words p { max-width: 34ch; margin-top: 12px; font-size: clamp(17px, 2.7cqh, 23px); text-shadow: var(--cutout-s); text-wrap: balance; }
+.words small { display: block; margin-top: 4px; font-size: clamp(16px, 2.2cqh, 18px); color: var(--color-gold); text-shadow: var(--cutout-s); }
+.go { flex: none; padding-bottom: .14em; margin-bottom: -.06em; font: 400 clamp(48px, min(17cqh, 12cqw), 150px)/.9 var(--font-display); color: var(--color-gold); text-shadow: var(--cutout); animation: beat 1.6s infinite; transform-origin: 60% 80%; }
+@keyframes beat { 0%, 30%, 100% { transform: none; } 10% { transform: scale(1.06); } }
+.game:focus-visible { outline: 6px solid var(--color-cream); outline-offset: -14px; } .game:focus-visible .go { outline: 5px solid var(--color-cream); outline-offset: 8px; }
+.game:active .go { animation: none; transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .game:hover .pic { transform: scale(1.035); } .game:hover .go { animation: none; transform: scale(1.1); } }
+.next div { position: absolute; left: calc(var(--cut) * .55 + 18px); right: 22px; bottom: var(--pad-b); }
+.next h2 { font-size: clamp(46px, min(20cqh, 25cqw), 130px); color: var(--color-cream); text-transform: none; }
+.next p { margin-top: 12px; font-size: clamp(17px, 2.5cqh, 21px); max-width: 24ch; text-wrap: balance; text-shadow: var(--cutout-s); }
+/* a game that needs a mouse and keys says so on a phone */
+.needs { display: none; } @media (pointer: coarse) { .pc .needs { display: block; } .pc .go { opacity: .55; } }
+
+/* upright phones: slices stacked, the next one always peeks in */
+@media (orientation: portrait) {
+  :root { --cut: 13vw; --pad-l: max(20px, env(safe-area-inset-left)); --pad-r: max(20px, env(safe-area-inset-right)); }
+  .game { --focus: var(--ft); }
+  .rack { display: block; height: auto; overflow: visible; }
+  .rack > li, .rack > li:first-child, .rack > li:last-child { margin: calc(var(--gap) - var(--cut)) 0 0; min-width: 0; height: min(78svh, 165vw); clip-path: polygon(0 var(--cut), 100% 0, 100% calc(100% - var(--cut)), 0 100%); }
+  .rack > li:first-child { margin-top: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%); }
+  .rack > li.next { height: max(36svh, 270px); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
+  .words, li:first-child .words { left: var(--pad-l); right: var(--pad-r); bottom: calc(var(--cut) + 18px); display: block; }
+  h2 { font-size: min(21.5cqw, 17cqh); } h2 span { display: inline; } .words p { max-width: 30ch; }
+  .go { margin-top: 16px; font-size: min(21cqw, 13cqh); }
+  .next div { left: var(--pad-l); right: var(--pad-r); } .next h2 { font-size: 19cqw; }
+}
+/* short sideways phones */
+@media (orientation: landscape) and (max-height: 480px) { h1 { font-size: 24px; } h2 { font-size: min(25cqh, 15cqw); } .words p { margin-top: 8px; font-size: 16px; } .next p { font-size: 16px; } .next h2 { font-size: 40px; } }
+@media (prefers-reduced-motion: reduce) { .go { animation: none; } .pic, .game video { transition: none; } }
+.lost { min-height: 100svh; display: grid; place-content: center; gap: 20px; padding: 24px; text-align: left; } .lost h1 { position: static; font-size: clamp(40px, 9vw, 96px); } .lost a { color: var(--color-gold); font: 400 clamp(36px, 7vw, 72px)/1 var(--font-display); text-decoration: none; text-shadow: var(--cutout); } .lost a:focus-visible { outline: 5px solid var(--color-cream); outline-offset: 8px; }
