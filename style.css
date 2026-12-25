@@ -20,6 +20,8 @@ h1 { position: absolute; z-index: 3; left: var(--pad-l); top: var(--pad-t); text
 /* the rack: slices side by side, cut on a slant */
 .rack { display: flex; height: 100svh; min-height: 330px; overflow-x: auto; overflow-y: clip; scroll-snap-type: x proximity; list-style: none; padding: 0; scrollbar-width: none; }
 .rack > li { position: relative; flex: 3 0 0; min-width: min(46vw, 760px); container-type: size; margin-left: calc(var(--gap) - var(--cut)); scroll-snap-align: center; clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+/* up to three games are all in sight at once; from four on the next one peeks in */
+@media (orientation: landscape) and (min-width: 800px) { .rack:not(:has(> li:nth-child(4))) > li { min-width: 0; } }
 .rack > li:first-child { margin-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
 .rack > li:last-child { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
 .rack > li.next { flex: 1.05 0 0; min-width: 250px; background: var(--color-teal); }
